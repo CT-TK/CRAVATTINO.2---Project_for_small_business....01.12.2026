@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080b">
+<!-- Security policy: only this site's own files may run. Google Fonts is the one outside source (styles + fonts). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Cravattino Sales</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cravattino">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/map.css">
+</head>
+<body data-tab="map">
+<header class="top">
+  <div class="topbar">
+    <a href="#map" class="brand"><img class="logo" src="assets/logo.png" alt="Cravattino" width="720" height="171"></a>
+    <div class="topright">
+      <span id="sync" role="status">Loading…</span>
+      <button class="btn sm ghost" id="lockBtn" data-act="lock" title="Lock now" aria-label="Lock now" hidden>🔒</button>
+      <button class="btn sm" data-act="sync" title="Sync devices & daily email" aria-label="Sync devices and daily email">☁️<span class="hide-sm"> Sync &amp; email</span></button>
+      <button class="btn sm" data-act="security" title="Security & backup" aria-label="Security and backup">🛡<span class="hide-sm"> Security</span></button>
+      <button class="btn pri quick" data-act="sale-new">+ Quick sale</button>
+    </div>
+  </div>
+  <nav id="nav" class="tabs" aria-label="Sections">
+    <button data-t="map" aria-selected="true"><i class="dot"></i>Map</button>
+    <button data-t="add"><i class="dot"></i>Add +</button>
+    <button data-t="d2d"><i class="dot"></i>Sales D2D</button>
+    <button data-t="online"><i class="dot"></i>Sales Online</button>
+    <button data-t="stocks"><i class="dot"></i>Stocks</button>
+    <button data-t="ideas"><i class="dot"></i>Ideas</button>
+    <span class="navdebt" title="Money still to collect"><span id="navDebt"></span></span>
+  </nav>
+</header>
+
+<main>
+  <section id="t-map">
+    <div class="head">
+      <div><h1>Where are we selling today?</h1><p class="muted">Open a district to see its towns, your shops and who still owes you.</p></div>
+      <div class="search"><input id="mapSearch" type="search" placeholder="Search a town or shop — Anjar, Jbeil, Saida…" autocomplete="off" aria-label="Search a town or shop"><div id="mapResults" class="results" hidden></div></div>
+    </div>
+    <div class="mapbody"></div>
+  </section>
+
+  <section id="t-add" hidden>
+    <div class="head"><div><h1>Add a sale</h1><p class="muted">Choose a client or add a new one, then what you sold and how he paid.</p></div></div>
+    <div class="body"></div>
+  </section>
+
+  <section id="t-d2d" hidden>
+    <div class="head"><div><h1>Sales door to door</h1><p class="muted" data-sub></p></div>
+      <div class="row" data-exp><button class="btn" data-kind="xlsx">Excel</button><button class="btn" data-kind="pdf">PDF</button><button class="btn pri" data-act="sale-new">+ Add sale</button></div></div>
+    <div class="body"></div>
+  </section>
+
+  <section id="t-online" hidden>
+    <div class="head"><div><h1>Sales online</h1><p class="muted" data-sub></p></div>
+      <div class="row" data-exp><button class="btn" data-kind="xlsx">Excel</button><button class="btn" data-kind="pdf">PDF</button><button class="btn pri" data-act="sale-new">+ Add order</button></div></div>
+    <div class="body"></div>
+  </section>
+
+  <section id="t-stocks" hidden>
+    <div class="head"><div><h1>Stock</h1><p class="muted">Every sale comes off the stock by itself. Delete or edit a sale and it goes back.</p></div>
+      <div class="row" data-exp><button class="btn" data-kind="xlsx">Excel</button><button class="btn" data-kind="pdf">PDF</button><button class="btn pri" data-act="stock-new">+ Add stock</button></div></div>
+    <div class="body"></div>
+  </section>
+
+  <section id="t-ideas" hidden>
+    <div class="head"><div><h1>Ideas board</h1><p class="muted">Pictures you found online — to make yourself or to bring into stock.</p></div>
+      <button class="btn pri" data-act="idea-new">+ Add picture</button></div>
+    <div class="body"></div>
+  </section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box"><div class="mh"><h2 id="mTitle"></h2><button class="btn sm ghost" id="mClose" aria-label="Close">✕</button></div><div id="mBody"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" role="tooltip"></div>
+<div id="lock" hidden>
+  <form id="lockForm" class="lockbox" autocomplete="off">
+    <img src="assets/logo.png" alt="Cravattino" class="logo">
+    <p class="muted">Your data is encrypted on this device.</p>
+    <label><span>Passcode</span><input id="lockPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri big">Unlock</button>
+    <p id="lockMsg" class="small" role="alert"></p>
+    <button type="button" class="link small" id="lockForgot">Forgot the passcode?</button>
+    <button type="button" class="btn sm ghost danger" id="lockReset" hidden>Erase this device…</button>
+  </form>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
