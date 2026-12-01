@@ -4,11 +4,11 @@
  */
 const CONFIG = {
   // Where the report goes. Several addresses: 'me@gmail.com, partner@gmail.com'
-  EMAIL: 'you@example.com',
+  EMAIL: 'agapyazadian8@gmail.com',
 
   // A long random password shared with the app (Security → Daily email).
   // Make your own: at least 24 letters and numbers, nothing guessable.
-  SYNC_KEY: 'change-me-to-a-long-random-key-0123456789',
+  SYNC_KEY: 'KrXDMQC7QX',
 
   // Your time zone and when the report is sent. Google runs it within ~15 minutes of this time.
   TIME_ZONE: 'Asia/Beirut',
